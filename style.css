@@ -1154,7 +1154,7 @@ html:not(.light) .c-big:hover{color:#B5708F}
   .al-legend b{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:17px}
   .al-legend em{font-style:normal;font-size:13.5px;line-height:1.45;opacity:.7}
   /* transparent product shots instead of blending */
-  img.mt{mix-blend-mode:normal!important}
+  img.mswap{mix-blend-mode:normal!important}
   /* Yoga 04: the stepper shows numbers only; the active program is in the card below */
   .cs[data-cs="yoga"] .mr-st b{display:none}
   .cs[data-cs="yoga"] .mr-st{width:44px}

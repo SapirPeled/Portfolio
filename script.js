@@ -299,8 +299,8 @@ rWork.addEventListener('wheel',e=>{
 },{passive:false});
 let dragY=null, dragStartT=0, dragMoved=0;
 const coarse = matchMedia('(pointer:coarse)').matches;
-rWork.addEventListener('pointerdown',e=>{ if(e.target.closest('.pk-mnav')) return; dragY=coarse?e.clientX:e.clientY; dragStartT=target; dragMoved=0; try{rWork.setPointerCapture(e.pointerId);}catch(_){} });
-rWork.addEventListener('pointermove',e=>{ if(dragY===null) return; const dy=(coarse?e.clientX:e.clientY)-dragY; dragMoved=Math.abs(dy); target = dragStartT - dy/((coarse?rWork.clientWidth:rWork.clientHeight)*.4); });
+rWork.addEventListener('pointerdown',e=>{ if(e.target.closest('.pk-mnav')) return; dragY=e.clientY; dragStartT=target; dragMoved=0; try{rWork.setPointerCapture(e.pointerId);}catch(_){} });
+rWork.addEventListener('pointermove',e=>{ if(dragY===null) return; const dy=e.clientY-dragY; dragMoved=Math.abs(dy); target = dragStartT - dy/(rWork.clientHeight*.4); });
 rWork.addEventListener('pointercancel',()=>{ dragY=null; target=Math.round(target); });
 rWork.addEventListener('pointerup',e=>{
   if(dragY===null) return; dragY=null; target=Math.round(target);

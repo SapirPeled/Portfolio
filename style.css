@@ -1170,3 +1170,8 @@ html:not(.light) .c-big:hover{color:#B5708F}
   .sol-run{grid-template-columns:1fr!important}
   .sol-run .sr-stage{min-height:200px}
 }
+@media (max-width:900px){
+  .cs[data-cs="yoga"] .mr-txt{display:grid;min-height:0}
+  .cs[data-cs="yoga"] .mr-txt p{position:relative;inset:auto;grid-area:1/1}
+  .cs[data-cs="oasis"] .sol-run .sr-stage{display:none!important}
+}

@@ -1012,7 +1012,7 @@ function fillProject(i){
 /* mobile only: images that rely on mix-blend-mode get transparent versions, and the Yoga sitemap is split into Before / After */
 function mobileSwaps(root){
   ['teena-merch','teena-amen1','teena-bottles','teena-cards','teena-social','teena-hangers'].forEach(n=>{
-    $$(`img[src$="${n}.webp"]`,root).forEach(im=>{ im.src = im.getAttribute('src').replace(n+'.webp', n+'-t.webp'); im.classList.add('mt'); });
+    $$(`img[src$="${n}.webp"]`,root).forEach(im=>{ im.src = im.getAttribute('src').replace(n+'.webp', n+'-c.webp'); im.classList.add('mt'); });
   });
   $$('img[src$="yoga-sitemap.webp"]',root).forEach(im=>{
     const base = im.getAttribute('src').replace('yoga-sitemap.webp','');

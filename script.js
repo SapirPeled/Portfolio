@@ -812,6 +812,7 @@ function teenaPage(p,c,t){
       <svg viewBox="0 0 100 62.5" preserveAspectRatio="none">${anaPts.map(([x,y],i)=>`<g data-i="${i}"><line x1="${anaSt[i][0]}" y1="${anaSt[i][1]}" x2="${x}" y2="${y}"/><circle cx="${x}" cy="${y}" r=".75"/></g>`).join('')}</svg>
       ${T.ana.map(([h,d],i)=>`<button type="button" class="al al-${anaLab[i][2]}" data-p="${anaPts[i][2]}" data-i="${i}" style="left:${anaLab[i][0]}%;top:${anaLab[i][1]/62.5*100}%"><span class="mono">${pad(i+1)}</span><b>${h}</b><em>${d}</em></button>`).join('')}
     </div>
+    <ol class="al-legend">${T.ana.map(([h,d],i)=>`<li><span class="mono">${pad(i+1)}</span><b>${h}</b><em>${d}</em></li>`).join('')}</ol>
     <div class="tn-surf">
       <figure style="background:#FBF8F3"><img src="${A}logo-he.png" alt=""><figcaption class="mono">${t.logoC[0]}</figcaption></figure>
       <figure style="background:#5B213A"><div class="flogo st">${m('he-leaf.png','#E5AEA7')}${m('he-letters.png','#F6F2EC')}${m('he-tag.png','#F6F2EC')}</div><figcaption class="mono">${t.logoC[1]}</figcaption></figure>
@@ -1000,12 +1001,25 @@ function fillProject(i){
   rProject.scrollTop = 0;
   $$('.zoom',rProject).forEach(b=>{ b.classList.add('nz'); b.classList.remove('zoom'); });  /* no zoom anywhere */
   if(p.screens) bindHelm(rProject); else bindCase(rProject);
+  if(matchMedia('(max-width:900px)').matches) mobileSwaps(rProject);
   const st = $('.stage',rProject);
   if(st){
     st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-8+'deg');st.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');});
     st.addEventListener('pointerleave',()=>{st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg');});
   }
   $('.v-project',left).scrollTop = 0;
+}
+/* mobile only: images that rely on mix-blend-mode get transparent versions, and the Yoga sitemap is split into Before / After */
+function mobileSwaps(root){
+  ['teena-merch','teena-amen1','teena-bottles','teena-cards','teena-social','teena-hangers'].forEach(n=>{
+    $$(`img[src$="${n}.webp"]`,root).forEach(im=>{ im.src = im.getAttribute('src').replace(n+'.webp', n+'-t.webp'); im.classList.add('mt'); });
+  });
+  $$('img[src$="yoga-sitemap.webp"]',root).forEach(im=>{
+    const base = im.getAttribute('src').replace('yoga-sitemap.webp','');
+    const box = document.createElement('div'); box.className = 'sm-stack';
+    box.innerHTML = `<img src="${base}yoga-sitemap-before.webp" alt="Sitemap before"><img src="${base}yoga-sitemap-after.webp" alt="Sitemap after">`;
+    im.replaceWith(box);
+  });
 }
 function openProject(i){
   current = i; target = i; pos = i;

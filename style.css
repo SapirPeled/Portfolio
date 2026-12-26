@@ -1138,3 +1138,35 @@ html:not(.light) .c-big:hover{color:#B5708F}
   body[data-v="about"] .right{height:400px}
   body[data-v="about"] .deck{bottom:22%}
 }
+
+/* ---------- mobile round 3 (2026-12-26) ---------- */
+.al-legend{display:none}
+@media (max-width:900px){
+  /* Tarbut 03: no color word tiles */
+  .cs .wgrid{display:none!important}
+  /* Te'ena anatomy: numbers on the logo, labels listed underneath */
+  .anat .al b,.anat .al em{display:none}
+  .anat .al{width:auto;padding:0}
+  .anat .al-t,.anat .al-b{width:auto}
+  .al-legend{display:grid;gap:14px;list-style:none;margin:20px 0 6px;padding:0}
+  .al-legend li{display:grid;grid-template-columns:30px 1fr;column-gap:8px;row-gap:2px}
+  .al-legend span{color:var(--ac);font-size:11px;padding-top:4px;grid-row:span 2}
+  .al-legend b{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:17px}
+  .al-legend em{font-style:normal;font-size:13.5px;line-height:1.45;opacity:.7}
+  /* transparent product shots instead of blending */
+  img.mt{mix-blend-mode:normal!important}
+  /* Yoga 04: the stepper shows numbers only; the active program is in the card below */
+  .cs[data-cs="yoga"] .mr-st b{display:none}
+  .cs[data-cs="yoga"] .mr-st{width:44px}
+  .cs[data-cs="yoga"] [data-sec="prog"] .mat-run{margin-bottom:26px}
+  .cs[data-cs="yoga"] [data-sec="prog"] .prog,.cs[data-cs="yoga"] [data-sec="prog"] .mr-card{margin-top:22px}
+  /* Yoga 06: smaller leaves */
+  .cs[data-cs="yoga"] [data-sec="goals"] .three{justify-items:center}
+  .cs[data-cs="yoga"] [data-sec="goals"] .three article{width:72%}
+  /* Yoga 07: Before above After */
+  .sm-stack{display:grid;gap:26px;padding:6px 0}
+  .sm-stack img{width:100%;height:auto;display:block}
+  /* Urban Oasis 06: list on top, the blue card full width below */
+  .sol-run{grid-template-columns:1fr!important}
+  .sol-run .sr-stage{min-height:200px}
+}

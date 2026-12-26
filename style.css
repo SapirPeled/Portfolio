@@ -1103,3 +1103,29 @@ html:not(.light) .c-big:hover{color:#B5708F}
 .hc-cta{gap:12px;flex-wrap:wrap}
 
 .build.done .build-steps li.on .bar{animation:none!important;width:100%}
+
+/* ---------- mobile (2026-12-26) ---------- */
+.pk-mnav{display:none}
+@media (max-width:900px){
+  body{padding-top:58px}
+  .rnav{position:fixed;top:0;left:0;right:0;height:58px;align-items:center;padding:0 22px;z-index:9000;mix-blend-mode:normal!important;color:var(--ink)!important;background:var(--frame);pointer-events:auto}
+  .rnav nav{gap:28px}
+  body[data-v="home"] .left{min-height:0}
+  body[data-v="home"] .v-home{min-height:0;padding:34px 0 24px}
+  body[data-v="home"] .play,body[data-v="home"] .pl-cta{display:none!important}
+  body[data-v="home"] .left .left-foot{display:none}
+  .r-work .hint{display:none}
+  .pk-mnav{display:flex;position:absolute;left:14px;right:14px;bottom:18px;z-index:30;gap:8px;justify-content:space-between}
+  .pk-mnav button{flex:1;padding:13px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#F4F2EC;font-size:11px;letter-spacing:.12em;text-transform:uppercase;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .pk-mnav .pk-open{flex:1.4;background:#F4F2EC;color:#111;border-color:#F4F2EC}
+  body[data-v="about"] .left{min-height:0}
+  body[data-v="about"] .left .left-foot{display:none}
+  body[data-v="contact"] .right{order:-1;height:42vh;min-height:300px}
+  body[data-v="contact"] .left{min-height:0}
+}
+@media (max-width:900px){
+  body[data-v="home"] .right{height:68vh;min-height:500px}
+  body[data-v="about"] .right{height:470px}
+  body[data-v="about"] .v-about{padding-bottom:28px}
+  body[data-v="contact"] .right{height:250px;min-height:0}
+}

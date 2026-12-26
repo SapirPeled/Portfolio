@@ -299,7 +299,7 @@ rWork.addEventListener('wheel',e=>{
 },{passive:false});
 let dragY=null, dragStartT=0, dragMoved=0;
 const coarse = matchMedia('(pointer:coarse)').matches;
-rWork.addEventListener('pointerdown',e=>{ dragY=coarse?e.clientX:e.clientY; dragStartT=target; dragMoved=0; try{rWork.setPointerCapture(e.pointerId);}catch(_){} });
+rWork.addEventListener('pointerdown',e=>{ if(e.target.closest('.pk-mnav')) return; dragY=coarse?e.clientX:e.clientY; dragStartT=target; dragMoved=0; try{rWork.setPointerCapture(e.pointerId);}catch(_){} });
 rWork.addEventListener('pointermove',e=>{ if(dragY===null) return; const dy=(coarse?e.clientX:e.clientY)-dragY; dragMoved=Math.abs(dy); target = dragStartT - dy/((coarse?rWork.clientWidth:rWork.clientHeight)*.4); });
 rWork.addEventListener('pointercancel',()=>{ dragY=null; target=Math.round(target); });
 rWork.addEventListener('pointerup',e=>{
@@ -310,6 +310,7 @@ rWork.addEventListener('pointerup',e=>{
   }
 });
 bindCursor(rWork, ()=>lang==='he'?L.he.open:L.en.open);
+$$('.pk-mnav button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); const d=b.dataset.d; if(d==='open') openProject(idxOf(target)); else target=Math.round(target)+(+d); }));
 addEventListener('keydown',e=>{
   if(current!==null){
     if(e.key==='Escape') closeProject();
@@ -984,6 +985,7 @@ function setView(v){
   document.body.classList.toggle('project', current!==null);
   document.body.classList.toggle('helm-on', current!==null && !!projects[current].screens);
   document.body.classList.toggle('v-contact-on', v==='contact' && current===null);
+  document.body.dataset.v = current!==null ? 'project' : v;
 }
 function fillProject(i){
   const p = projects[i], t = p[lang], l = L[lang];

@@ -1175,3 +1175,7 @@ html:not(.light) .c-big:hover{color:#B5708F}
   .cs[data-cs="yoga"] .mr-txt p{position:relative;inset:auto;grid-area:1/1}
   .cs[data-cs="oasis"] .sol-run .sr-stage{display:none!important}
 }
+
+@media (max-width:900px){
+  .anat .al-l{left:auto!important;right:81.5%!important}
+}

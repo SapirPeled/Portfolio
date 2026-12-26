@@ -1014,6 +1014,10 @@ function mobileSwaps(root){
   ['teena-merch','teena-amen1','teena-bottles','teena-cards','teena-social','teena-hangers'].forEach(n=>{
     $$(`img[src$="${n}.webp"]`,root).forEach(im=>{ im.src = im.getAttribute('src').replace(n+'.webp', n+'-c.webp'); im.classList.add('mswap'); });
   });
+  /* Te'ena anatomy: 04's dot sits just under the tagline instead of on it */
+  const g4 = root.querySelector('.anat g[data-i="3"]');
+  if(g4){ const ln=g4.querySelector('line'), ci=g4.querySelector('circle'); ci.setAttribute('cy','41.2'); ln.setAttribute('y2','41.2'); ln.setAttribute('y1','46.5');
+    const l4 = root.querySelector('.anat .al[data-i="3"]'); if(l4) l4.style.top = (46.6/62.5*100)+'%'; }
   $$('img[src$="yoga-sitemap.webp"]',root).forEach(im=>{
     const base = im.getAttribute('src').replace('yoga-sitemap.webp','');
     const box = document.createElement('div'); box.className = 'sm-stack';

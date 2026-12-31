@@ -1211,3 +1211,7 @@ html:not(.light) .c-big:hover{color:#B5708F}
 @media (max-width:900px){
   .rnav .m-inv{display:block;margin-left:auto;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 1px;pointer-events:auto}
 }
+@media (max-width:900px){
+  .left .left-foot{display:none!important}
+  .rnav .m-inv{border-bottom:0!important;padding-bottom:0!important}
+}

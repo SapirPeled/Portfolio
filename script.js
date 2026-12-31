@@ -118,7 +118,7 @@ function applyLang(){
   if(current!==null) fillProject(current);
 }
 $('.lang').addEventListener('click',()=>{ lang = lang==='en'?'he':'en'; applyLang(); });
-$('.invert').addEventListener('click',()=>document.documentElement.classList.toggle('light'));
+$$('.invert,.m-inv').forEach(b=>b.addEventListener('click',()=>document.documentElement.classList.toggle('light')));
 
 /* ---------- sound: removed at the user's request (2026-12-19) ---------- */
 function tick(){}

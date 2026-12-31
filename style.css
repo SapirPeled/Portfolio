@@ -1207,3 +1207,7 @@ html:not(.light) .c-big:hover{color:#B5708F}
   body[data-v="home"] .frame{position:fixed;top:58px;left:0;right:0;bottom:0;height:auto}
   body[data-v="home"] .shot{width:min(86%,calc((100svh - 470px) * 1.333));margin-left:calc(min(86%,calc((100svh - 470px) * 1.333)) / -2)}
 }
+.m-inv{display:none}
+@media (max-width:900px){
+  .rnav .m-inv{display:block;margin-left:auto;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 1px;pointer-events:auto}
+}

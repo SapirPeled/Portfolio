@@ -1201,3 +1201,9 @@ html:not(.light) .c-big:hover{color:#B5708F}
   body[data-v="home"] .shot{width:min(86%,calc((100dvh - 440px) * 1.333));margin-left:calc(min(86%,calc((100dvh - 440px) * 1.333)) / -2)}
   body[data-v="home"] .shot,body[data-v="home"] .picker{top:calc(50% - 36px)}
 }
+@media (max-width:900px){
+  /* iOS Safari: pin the home screen so the page itself can't scroll under the toolbar */
+  body[data-v="home"]{overscroll-behavior:none}
+  body[data-v="home"] .frame{position:fixed;top:58px;left:0;right:0;bottom:0;height:auto}
+  body[data-v="home"] .shot{width:min(86%,calc((100svh - 470px) * 1.333));margin-left:calc(min(86%,calc((100svh - 470px) * 1.333)) / -2)}
+}

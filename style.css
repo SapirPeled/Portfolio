@@ -1189,3 +1189,15 @@ html:not(.light) .c-big:hover{color:#B5708F}
   body[data-v="home"] .right{height:62vh;min-height:440px}
   body[data-v="home"] .shot,body[data-v="home"] .picker{top:39%}
 }
+@media (max-width:900px){
+  /* home is one screen: name on top, picker fills the rest, buttons always visible, no page scroll */
+  html:has(body[data-v="home"]),body[data-v="home"]{height:100%;overflow:hidden}
+  body[data-v="home"]{height:100dvh}
+  body[data-v="home"] .frame{height:calc(100dvh - 58px);grid-template-rows:auto minmax(0,1fr)}
+  body[data-v="home"] .right{height:auto!important;min-height:0!important}
+  body[data-v="home"] .shot,body[data-v="home"] .picker{top:46%}
+}
+@media (max-width:900px){
+  body[data-v="home"] .shot{width:min(86%,calc((100dvh - 440px) * 1.333));margin-left:calc(min(86%,calc((100dvh - 440px) * 1.333)) / -2)}
+  body[data-v="home"] .shot,body[data-v="home"] .picker{top:calc(50% - 36px)}
+}
